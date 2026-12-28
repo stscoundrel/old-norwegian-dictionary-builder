@@ -47,7 +47,7 @@ func formatRustModule(entries parser.DictionaryEntries) []string {
 func WriteRustModule(filePath string, entries parser.DictionaryEntries) {
 	goLines := formatRustModule(entries)
 
-	file, err := os.OpenFile(filePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	file, err := os.OpenFile(filePath, os.O_TRUNC|os.O_CREATE|os.O_WRONLY, 0644)
 
 	if err != nil {
 		log.Fatalf("Error creating Rust module file: %s", err)

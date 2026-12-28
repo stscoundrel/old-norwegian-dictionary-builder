@@ -31,7 +31,7 @@ func formatDSL(entries parser.DictionaryEntries) []string {
 func WriteDsl(filePath string, entries parser.DictionaryEntries) {
 	dslLines := formatDSL(entries)
 
-	file, err := os.OpenFile(filePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	file, err := os.OpenFile(filePath, os.O_TRUNC|os.O_CREATE|os.O_WRONLY, 0644)
 
 	if err != nil {
 		log.Fatalf("Error creating DSL file: %s", err)
