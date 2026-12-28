@@ -57,7 +57,7 @@ func formatPythonClass(entries parser.DictionaryEntries) []string {
 func WritePythonClass(filePath string, entries parser.DictionaryEntries) {
 	goLines := formatPythonClass(entries)
 
-	file, err := os.OpenFile(filePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	file, err := os.OpenFile(filePath, os.O_TRUNC|os.O_CREATE|os.O_WRONLY, 0644)
 
 	if err != nil {
 		log.Fatalf("Error creating Python class file: %s", err)
